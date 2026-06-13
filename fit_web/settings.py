@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "fit",
     "authentication",
     "calculator",
+    "diet",
 ]
 
 MIDDLEWARE = [
