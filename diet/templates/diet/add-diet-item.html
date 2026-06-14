@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+	<title>FitApp</title>
+	<link rel="stylesheet" href="{% static 'diet/css/add-diet-styles.css' %}">
+</head>
+<body>
+<a href="{% url 'diet-page' %}"><button type="button">Назад</button></a>
+<form action="" method="post">
+	{% csrf_token %}
+	{% if not products %}
+		<option value="">Продуктов нет</option>
+	{% else %}
+		{% for product in products %}
+		<div class="product-card">
+			<input type="checkbox" name="product_{{ product.id }}" id="product_{{product.id}}" value="{{ product.id }}">
+			<label for="product_{{product.id}}">{{ product.name }}</label><br>
+			Б:{{ product.proteins }} Ж:{{ product.fats }} У:{{ product.carbs }}
+		</div>
+		{% endfor %}
+	{% endif %}
+	<button type="submit">Продолжить</button>
+</form>
+	Не нашли желаемого продукта?
+	<a href="#"><button type="button">Добавить</button></a>
+</body>
+</html>

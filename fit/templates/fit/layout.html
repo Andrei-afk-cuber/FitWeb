@@ -18,7 +18,7 @@
         <a href="{% url 'index-page' %}"><i class="fa-solid fa-house"></i>Главная</a>
         <a href="{% url 'calculator-page' %}"><i class="fa-solid fa-calculator"></i>Калькулятор</a>
         <a href="{% url 'news-page' %}"><i class="fa-solid fa-newspaper"></i>Обновления</a>
-        <a href="#"><i class="fa-solid fa-utensils"></i>Рацион</a>
+        <a href="{% url 'diet-page' %}"><i class="fa-solid fa-utensils"></i>Рацион</a>
         {% if request.user.is_authenticated %}
         <div class="profile-settings">
             <a href="{% url 'profile-page' %}">

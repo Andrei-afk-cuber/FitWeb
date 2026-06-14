@@ -1,0 +1,28 @@
+{% extends 'fit/layout.html' %}
+{% block title %}
+Рацион | FitWeb
+{% endblock %}
+
+{% block content %}
+	{% if diets %}
+		{% for diet in diets %}
+			 Прием пищи {{ diet.date }}:<br>
+			{% for item in diet.items.all %}
+				<hr>
+				<div class="diet-product-card" ></div>
+				<b>Время: {{ diet.time }}</b><br>
+				Имя: {{ item.product.name }} ({{ item.weight }} гр.)<br>
+				Белки: {{ item.product.proteins }}<br>
+				Жиры: {{ item.product.fats }}<br>
+				Углеводы: {{ item.product.carbs }}<br>
+				Калории: {{ item.product.calories }}<br>
+			{% endfor %}
+		<a href="{% url 'diet-create' %}"><button type="button">Добавить</button></a>
+		<a href="{% url 'diet-page' %}"><button type="button">День назад</button></a>
+		<a href="{% url 'diet-page' %}"><button type="button">Сегодня</button></a>
+		{% endfor %}
+	{% else %}
+		Вы еще не ели:(<br>
+		<a href="#"><button type="button">Добавить</button></a>
+	{% endif %}
+{% endblock %}

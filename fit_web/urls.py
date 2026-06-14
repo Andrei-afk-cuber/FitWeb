@@ -26,6 +26,7 @@ urlpatterns = [
     path("", include("fit.urls")),
     path("users/", include("authentication.urls")),
     path("calculator/", include("calculator.urls")),
+    path("diet/", include("diet.urls")),
 ]
 
 if settings.DEBUG:
