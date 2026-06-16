@@ -1,0 +1,452 @@
+/* Reset and Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9edf5 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #1a2332;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4a6cf7;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(74, 108, 247, 0.08);
+}
+
+.back-link:hover {
+    background: rgba(74, 108, 247, 0.15);
+    transform: translateX(-4px);
+}
+
+.back-link i {
+    font-size: 16px;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a2332;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title i {
+    color: #4a6cf7;
+    font-size: 28px;
+}
+
+.page-subtitle {
+    color: #6b7a8f;
+    font-size: 16px;
+    margin-top: 6px;
+    padding-left: 44px;
+}
+
+/* Form */
+.product-form {
+    margin-bottom: 30px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+/* Product Card */
+.product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e8ecf3;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.product-card:hover {
+    border-color: #4a6cf7;
+    box-shadow: 0 8px 24px rgba(74, 108, 247, 0.12);
+    transform: translateY(-2px);
+}
+
+.product-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+/* Checkbox */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.product-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #4a6cf7;
+    flex-shrink: 0;
+}
+
+.product-label {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1a2332;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.product-checkbox:checked + .product-label {
+    color: #4a6cf7;
+}
+
+/* Confirmed Icon */
+.confirmed-icon {
+    color: #4ade80;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Nutrition Info */
+.product-nutrition {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+    margin-left: 32px;
+}
+
+.nutrition-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    background: #f8f9fc;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.nutrition-label {
+    font-weight: 600;
+    color: #6b7a8f;
+}
+
+.nutrition-value {
+    font-weight: 600;
+    color: #1a2332;
+}
+
+/* Weight Field */
+.weight-field {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f2f6;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.weight-field.active {
+    display: block;
+    opacity: 1;
+}
+
+.weight-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 4px 12px;
+    border: 1px solid #e8ecf3;
+    transition: border-color 0.2s ease;
+}
+
+.weight-input-wrapper:focus-within {
+    border-color: #4a6cf7;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+}
+
+.weight-icon {
+    color: #6b7a8f;
+    font-size: 14px;
+}
+
+.weight-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a2332;
+    outline: none;
+    font-family: inherit;
+}
+
+.weight-input::placeholder {
+    color: #aab3c5;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.weight-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.weight-unit {
+    color: #6b7a8f;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4a6cf7 0%, #6d4af7 100%);
+    color: white;
+    padding: 14px 32px;
+    font-size: 16px;
+    box-shadow: 0 4px 16px rgba(74, 108, 247, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(74, 108, 247, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary i {
+    font-size: 18px;
+}
+
+.btn-secondary {
+    background: white;
+    color: #4a6cf7;
+    padding: 12px 24px;
+    font-size: 14px;
+    border: 2px solid #4a6cf7;
+}
+
+.btn-secondary:hover {
+    background: #f0f4ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(74, 108, 247, 0.15);
+}
+
+.btn-sm {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.btn-lg {
+    padding: 16px 40px;
+    font-size: 18px;
+}
+
+/* Add Product Section */
+.add-product-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e8ecf3;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-product-text {
+    color: #6b7a8f;
+    font-size: 15px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 64px;
+    color: #d1d8e6;
+    margin-bottom: 16px;
+}
+
+.empty-text {
+    font-size: 18px;
+    color: #6b7a8f;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .page-subtitle {
+        padding-left: 0;
+        font-size: 14px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 16px;
+    }
+
+    .product-nutrition {
+        margin-left: 32px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+    }
+
+    .btn-lg {
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 20px;
+    }
+
+    .product-card-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .checkbox-wrapper {
+        min-width: 0;
+    }
+
+    .product-label {
+        font-size: 14px;
+    }
+
+    .weight-input-wrapper {
+        padding: 2px 10px;
+    }
+
+    .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f2f6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8cedb;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #aab3c5;
+}

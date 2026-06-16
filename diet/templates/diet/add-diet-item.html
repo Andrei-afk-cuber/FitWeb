@@ -1,78 +1,144 @@
 {% load static %}
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
-	<title>FitApp</title>
-	<link rel="stylesheet" href="{% static 'diet/css/add-diet-styles.css' %}">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitApp - Добавление продуктов</title>
+    <link rel="stylesheet" href="{% static 'diet/css/add-diet-styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<a href="{% url 'diet-page' %}"><button type="button">Назад</button></a>
-<form action="" method="post">
-    {% csrf_token %}
-    {% if not products %}
-        <p>Продуктов нет</p>
-    {% else %}
-        {% for product in products %}
-        <div class="product-card">
-            <input type="checkbox"
-                   name="product_{{ product.id }}"
-                   id="product_{{ product.id }}"
-                   value="{{ product.id }}"
-                   class="product-checkbox">
-            <label for="product_{{ product.id }}">{{ product.name }}</label>
+    <div class="container">
+        <!-- Хлебные крошки / Навигация -->
+        <nav class="breadcrumb">
+            <a href="{% url 'diet-page' %}" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>Назад к дневнику</span>
+            </a>
+        </nav>
 
-            {% if product.confirmed %}
-                <i class="fa-solid fa-circle-check" style="color: rgb(116, 192, 252);" title="Продукт подтвержден"></i>
-            {% endif %}
-
-            <div class="weight-field" id="weight-field-{{ product.id }}" style="display: none;">
-                <input type="number"
-                       name="weight_{{ product.id }}"
-                       placeholder="Вес в гр."
-                       step="1"
-                       min="1"
-                       disabled>
-            </div>
-
-            <br>
-            Б:{{ product.proteins }} Ж:{{ product.fats }} У:{{ product.carbs }}
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-utensils"></i>
+                Добавить продукты
+            </h1>
+            <p class="page-subtitle">Выберите продукты и укажите их вес</p>
         </div>
-        {% endfor %}
-    {% endif %}
-    <button type="submit">Продолжить</button>
-</form>
-	Не нашли продукта?
-	<a href="{% url 'product-create' %}"><button type="button">Добавить</button></a>
+
+        <form action="" method="post" class="product-form">
+            {% csrf_token %}
+
+            {% if not products %}
+                <div class="empty-state">
+                    <i class="fas fa-box-open empty-icon"></i>
+                    <p class="empty-text">Продуктов нет</p>
+                    <a href="{% url 'product-create' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i>
+                        Добавить первый продукт
+                    </a>
+                </div>
+            {% else %}
+                <div class="products-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-card-header">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox"
+                                       name="product_{{ product.id }}"
+                                       id="product_{{ product.id }}"
+                                       value="{{ product.id }}"
+                                       class="product-checkbox">
+                                <label for="product_{{ product.id }}" class="product-label">
+                                    {{ product.name }}
+                                </label>
+                            </div>
+
+                            {% if product.confirmed %}
+                                <i class="fa-solid fa-circle-check confirmed-icon" title="Продукт подтвержден"></i>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-nutrition">
+                            <span class="nutrition-item">
+                                <span class="nutrition-label">Б</span>
+                                <span class="nutrition-value">{{ product.proteins }}</span>
+                            </span>
+                            <span class="nutrition-item">
+                                <span class="nutrition-label">Ж</span>
+                                <span class="nutrition-value">{{ product.fats }}</span>
+                            </span>
+                            <span class="nutrition-item">
+                                <span class="nutrition-label">У</span>
+                                <span class="nutrition-value">{{ product.carbs }}</span>
+                            </span>
+                        </div>
+
+                        <div class="weight-field" id="weight-field-{{ product.id }}">
+                            <div class="weight-input-wrapper">
+                                <i class="fas fa-weight-scale weight-icon"></i>
+                                <input type="number"
+                                       name="weight_{{ product.id }}"
+                                       placeholder="Вес в граммах"
+                                       step="1"
+                                       min="1"
+                                       disabled
+                                       class="weight-input">
+                                <span class="weight-unit">г</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-right"></i>
+                        Продолжить
+                    </button>
+                </div>
+            {% endif %}
+        </form>
+
+        <div class="add-product-section">
+            <p class="add-product-text">Не нашли нужного продукта?</p>
+            <a href="{% url 'product-create' %}" class="btn btn-secondary">
+                <i class="fas fa-plus-circle"></i>
+                Добавить продукт
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Получаем все чекбоксы
+        const checkboxes = document.querySelectorAll('.product-checkbox');
+
+        // Для каждого чекбокса добавляем обработчик
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // Получаем ID продукта из атрибута name
+                const productId = this.name.split('_')[1];
+                // Находим блок с весом
+                const weightField = document.getElementById(`weight-field-${productId}`);
+                const weightInput = weightField.querySelector('input');
+
+                if (this.checked) {
+                    // Показываем поле веса
+                    weightField.classList.add('active');
+                    // Активируем поле
+                    weightInput.disabled = false;
+                    weightInput.focus();
+                } else {
+                    // Скрываем поле веса
+                    weightField.classList.remove('active');
+                    // Отключаем поле
+                    weightInput.disabled = true;
+                    // Очищаем значение
+                    weightInput.value = '';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
-
-<script>
-    // Получаем все чекбоксы
-    const checkboxes = document.querySelectorAll('.product-checkbox');
-
-    // Для каждого чекбокса добавляем обработчик
-    checkboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            // Получаем ID продукта из атрибута name
-            const productId = this.name.split('_')[1];
-            // Находим блок с весом
-            const weightField = document.getElementById(`weight-field-${productId}`);
-            const weightInput = weightField.querySelector('input');
-
-            if (this.checked) {
-                // Показываем поле веса
-                weightField.style.display = 'block';
-                // Активируем поле
-                weightInput.disabled = false;
-            } else {
-                // Скрываем поле веса
-                weightField.style.display = 'none';
-                // Отключаем поле
-                weightInput.disabled = true;
-                // Очищаем значение
-                weightInput.value = '';
-            }
-        });
-    });
-</script>
