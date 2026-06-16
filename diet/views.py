@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db import transaction
 from django.db.models import Sum, F
 from django.shortcuts import render, redirect
@@ -47,10 +47,16 @@ class DietView(LoginRequiredMixin, ListView):
             total_calories=Sum(F("weight") * (F("product__proteins") * 4 + F("product__fats") * 9 + F("product__carbs") * 4) / 100),
         )
 
-        context["proteins"] = stats.get("total_proteins", 0)
-        context["fats"] = stats.get("total_fats", 0)
-        context["carbs"] = stats.get("total_carbs", 0)
-        context["calories"] = round(stats.get("total_calories", 0), 1)
+        try:
+            context["proteins"] = round(stats.get("total_proteins", 0))
+            context["fats"] = round(stats.get("total_fats", 0))
+            context["carbs"] = round(stats.get("total_carbs", 0))
+            context["calories"] = round(stats.get("total_calories", 0))
+        except:
+            context["proteins"] = 0
+            context["fats"] = 0
+            context["carbs"] = 0
+            context["calories"] = 0
 
         return context
 
@@ -81,6 +87,21 @@ class DietCreateView(LoginRequiredMixin, View):
                     item_form.save()
 
         return redirect("diet-page")
+
+
+# Delete Diet view
+class DietDeleteView(UserPassesTestMixin, DeleteView):
+    model = Diet
+    success_url = reverse_lazy("diet-page")
+
+    def test_func(self):
+        return self.request.user == self.get_object().user
+
+    def handle_no_permission(self):
+        redirect_url = reverse_lazy("diet-page")
+
+    def get(self, request, *args, **kwargs):
+        return self.delete(request, *args, **kwargs)
 
 
 # Delete DietItem view

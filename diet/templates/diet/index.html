@@ -50,7 +50,12 @@
                 <div class="diet-meal-card">
                     <div class="diet-meal-time">
                         <i class="fas fa-clock"></i>
-                        <span>{{ diet.time }}</span>
+                        <span>
+	                        {{ diet.time }}
+                            <a href="{% url 'diet-delete' diet.id %}" class="diet-delete-btn" style="background:#a1a1a1;">
+                                    <i class="fa-solid fa-x" style="color: rgb(255, 255, 255);"></i>
+                            </a>
+                        </span>
                     </div>
 
                     {% for item in diet.items.all %}
@@ -131,9 +136,6 @@
                 {% endif %}
             </p>
             <br>
-            <a href="{% url 'diet-create' %}" class="diet-btn diet-btn-primary" style="display: inline-flex;">
-                <i class="fas fa-plus-circle"></i> Добавить прием пищи
-            </a>
         </div>
     {% endif %}
 </div>

@@ -1397,6 +1397,7 @@ footer {
         font-size: 26px;
         flex-direction: column;
         gap: 5px;
+        gap: 5px;
     }
 
     .diet-meal-card {
