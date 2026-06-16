@@ -1006,3 +1006,413 @@ footer {
 .news-card:nth-child(4) { animation-delay: 0.4s; }
 .news-card:nth-child(5) { animation-delay: 0.5s; }
 .news-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Diet Page Styles */
+.diet-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.diet-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #00b850 0%, #008f3e 100%);
+    border-radius: 20px;
+    color: white;
+    animation: fadeInDown 0.5s ease;
+}
+
+.diet-header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.diet-header h1 i {
+    font-size: 38px;
+}
+
+.diet-header p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* Diet Controls */
+.diet-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.diet-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.diet-btn-primary {
+    background: #00b850;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 184, 80, 0.3);
+}
+
+.diet-btn-primary:hover {
+    background: #008f3e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 184, 80, 0.4);
+}
+
+.diet-btn-secondary {
+    background: #6c757d;
+    color: white;
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.diet-btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+}
+
+.diet-btn-outline {
+    background: transparent;
+    color: #00b850;
+    border: 2px solid #00b850;
+}
+
+.diet-btn-outline:hover {
+    background: #00b850;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Diet Meals Grid */
+.diet-meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Diet Meal Card */
+.diet-meal-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 4px solid #00b850;
+    animation: fadeInScale 0.5s ease forwards;
+    opacity: 0;
+}
+
+.diet-meal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.diet-meal-time {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #00b850;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.diet-meal-time i {
+    font-size: 24px;
+}
+
+.diet-meal-time span {
+    color: #333;
+}
+
+.diet-product-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.diet-product-item:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.diet-product-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diet-product-weight {
+    font-weight: normal;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.diet-product-nutrition {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+    margin: 10px 0 12px 0;
+}
+
+.diet-nutrition-item {
+    background: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.diet-nutrition-item strong {
+    display: block;
+    color: #00b850;
+    font-size: 15px;
+}
+
+.diet-product-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.diet-delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.diet-delete-btn:hover {
+    background: #c82333;
+    transform: scale(1.05);
+}
+
+.diet-delete-btn i {
+    font-size: 12px;
+}
+
+/* Diet Summary */
+.diet-summary {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 20px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.diet-summary h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.diet-summary h2 i {
+    color: #00b850;
+}
+
+.diet-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.diet-summary-item {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.diet-summary-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.diet-summary-item .label {
+    font-size: 13px;
+    color: #6c757d;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.diet-summary-item .value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00b850;
+}
+
+.diet-summary-item .value.calories {
+    color: #ff6b6b;
+}
+
+.diet-summary-item .unit {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* Empty State */
+.diet-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.diet-empty i {
+    font-size: 80px;
+    color: #00b850;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.diet-empty h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.diet-empty p {
+    color: #6c757d;
+    font-size: 16px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Задержки для карточек приемов пищи */
+.diet-meal-card:nth-child(1) { animation-delay: 0.1s; }
+.diet-meal-card:nth-child(2) { animation-delay: 0.2s; }
+.diet-meal-card:nth-child(3) { animation-delay: 0.3s; }
+.diet-meal-card:nth-child(4) { animation-delay: 0.4s; }
+.diet-meal-card:nth-child(5) { animation-delay: 0.5s; }
+.diet-meal-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .diet-header h1 {
+        font-size: 32px;
+    }
+
+    .diet-header h1 i {
+        font-size: 28px;
+    }
+
+    .diet-meals-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .diet-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .diet-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .diet-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .diet-header {
+        padding: 20px 15px;
+    }
+
+    .diet-header h1 {
+        font-size: 26px;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .diet-meal-card {
+        padding: 20px;
+    }
+
+    .diet-product-nutrition {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .diet-summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .diet-summary-item .value {
+        font-size: 20px;
+    }
+}

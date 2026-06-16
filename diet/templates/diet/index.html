@@ -4,36 +4,137 @@
 {% endblock %}
 
 {% block content %}
-		{% if request.GET.date == "yesterday" %}
-			<h1>Вчера</h1>
-		{% else %}
-			<h1>Сегодня</h1>
-		{% endif %}
-	{% if diets %}
-		{% for diet in diets %}
-			{% for item in diet.items.all %}
-				<div class="diet-product-card" ></div>
-				<b>Время: {{ diet.time }}</b><br>
-				Имя: {{ item.product.name }} ({{ item.weight }} гр.)<br>
-				Белки: {{ item.proteins }}<br>
-				Жиры: {{ item.fats }}<br>
-				Углеводы: {{ item.carbs }}<br>
-				Калории: {{ item.calories }}<br>
-				<a href="{% url 'diet-item-delete' item.id %}"><button type="button">Удалить</button></a><br>
-			{% endfor %}
-		{% endfor %}
-	<h4>Итого:</h4>
-	<p>Белки: {{ proteins }}</p>
-	<p>Жиры: {{ fats }}</p>
-	<p>Углеводы: {{ carbs }}</p>
-	<p>Калории: {{ calories }}</p>
-	{% else %}
-		<h3>Тут ничего нет:(</h3>
-	{% endif %}
-	{% if request.GET.date == "yesterday" %}
-		<a href="{% url 'diet-page' %}"><button type="button">Сегодня</button></a>
-	{% else %}
-		<a href="{% url 'diet-create' %}"><button type="button">Добавить</button></a>
-		<a href="{% url 'diet-page' %}?date=yesterday"><button type="button">Вчера</button></a>
-	{% endif %}
+<div class="diet-page-container">
+    <!-- Header -->
+    <div class="diet-header">
+        <h1>
+            <i class="fas fa-utensils"></i>
+            {% if request.GET.date == "yesterday" %}
+                Вчерашний рацион
+            {% else %}
+                Рацион на сегодня
+            {% endif %}
+            <i class="fas fa-utensil-spoon"></i>
+        </h1>
+        <p>
+            <i class="fas fa-calendar-alt"></i>
+            {% if request.GET.date == "yesterday" %}
+                Просмотр записей за вчерашний день
+            {% else %}
+                Ваши приемы пищи на текущий день
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- Controls -->
+    <div class="diet-controls">
+        {% if request.GET.date == "yesterday" %}
+            <a href="{% url 'diet-page' %}" class="diet-btn diet-btn-primary">
+                <i class="fas fa-calendar-day"></i> Сегодня
+            </a>
+        {% else %}
+            <a href="{% url 'diet-create' %}" class="diet-btn diet-btn-primary">
+                <i class="fas fa-plus-circle"></i> Добавить прием пищи
+            </a>
+            <a href="{% url 'diet-page' %}?date=yesterday" class="diet-btn diet-btn-secondary">
+                <i class="fas fa-calendar-alt"></i> Вчера
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Content -->
+    {% if diets %}
+        <!-- Meals Grid -->
+        <div class="diet-meals-grid">
+            {% for diet in diets %}
+                <div class="diet-meal-card">
+                    <div class="diet-meal-time">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ diet.time }}</span>
+                    </div>
+
+                    {% for item in diet.items.all %}
+                        <div class="diet-product-item">
+                            <div class="diet-product-name">
+                                <span>{{ item.product.name }}</span>
+                                <span class="diet-product-weight">({{ item.weight }} гр.)</span>
+                            </div>
+
+                            <div class="diet-product-nutrition">
+                                <div class="diet-nutrition-item">
+                                    <strong>{{ item.proteins }}</strong>
+                                    Белки
+                                </div>
+                                <div class="diet-nutrition-item">
+                                    <strong>{{ item.fats }}</strong>
+                                    Жиры
+                                </div>
+                                <div class="diet-nutrition-item">
+                                    <strong>{{ item.carbs }}</strong>
+                                    Углеводы
+                                </div>
+                                <div class="diet-nutrition-item">
+                                    <strong style="color: #ff6b6b;">{{ item.calories }}</strong>
+                                    Калории
+                                </div>
+                            </div>
+
+                            <div class="diet-product-actions">
+                                <a href="{% url 'diet-item-delete' item.id %}" class="diet-delete-btn">
+                                    <i class="fas fa-trash-alt"></i> Удалить
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Summary -->
+        <div class="diet-summary">
+            <h2>
+                <i class="fas fa-chart-pie"></i> Итого за день
+            </h2>
+            <div class="diet-summary-grid">
+                <div class="diet-summary-item">
+                    <span class="label">Белки</span>
+                    <span class="value">{{ proteins }}</span>
+                    <span class="unit">г</span>
+                </div>
+                <div class="diet-summary-item">
+                    <span class="label">Жиры</span>
+                    <span class="value">{{ fats }}</span>
+                    <span class="unit">г</span>
+                </div>
+                <div class="diet-summary-item">
+                    <span class="label">Углеводы</span>
+                    <span class="value">{{ carbs }}</span>
+                    <span class="unit">г</span>
+                </div>
+                <div class="diet-summary-item">
+                    <span class="label">Калории</span>
+                    <span class="value calories">{{ calories }}</span>
+                    <span class="unit">ккал</span>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="diet-empty">
+            <i class="fas fa-utensils"></i>
+            <h3>Тут ничего нет</h3>
+            <p>
+                {% if request.GET.date == "yesterday" %}
+                    За вчерашний день записи отсутствуют
+                {% else %}
+                    Добавьте ваш первый прием пищи сегодня
+                {% endif %}
+            </p>
+            <br>
+            <a href="{% url 'diet-create' %}" class="diet-btn diet-btn-primary" style="display: inline-flex;">
+                <i class="fas fa-plus-circle"></i> Добавить прием пищи
+            </a>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
