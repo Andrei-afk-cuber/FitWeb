@@ -5,8 +5,8 @@ from django.utils import timezone
 # product model
 class Product(models.Model):
     name = models.CharField(verbose_name="Название", max_length=100)
-    fats = models.FloatField(verbose_name="Жиры на 100г")
     proteins = models.FloatField(verbose_name="Белки на 100г")
+    fats = models.FloatField(verbose_name="Жиры на 100г")
     carbs = models.FloatField(verbose_name="Углеводы на 100г")
     confirmed = models.BooleanField(default=False)
 

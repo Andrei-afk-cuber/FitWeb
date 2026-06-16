@@ -4,25 +4,36 @@
 {% endblock %}
 
 {% block content %}
+		{% if request.GET.date == "yesterday" %}
+			<h1>Вчера</h1>
+		{% else %}
+			<h1>Сегодня</h1>
+		{% endif %}
 	{% if diets %}
 		{% for diet in diets %}
-			 Прием пищи {{ diet.date }}:<br>
 			{% for item in diet.items.all %}
-				<hr>
 				<div class="diet-product-card" ></div>
 				<b>Время: {{ diet.time }}</b><br>
 				Имя: {{ item.product.name }} ({{ item.weight }} гр.)<br>
-				Белки: {{ item.product.proteins }}<br>
-				Жиры: {{ item.product.fats }}<br>
-				Углеводы: {{ item.product.carbs }}<br>
-				Калории: {{ item.product.calories }}<br>
+				Белки: {{ item.proteins }}<br>
+				Жиры: {{ item.fats }}<br>
+				Углеводы: {{ item.carbs }}<br>
+				Калории: {{ item.calories }}<br>
+				<a href="{% url 'diet-item-delete' item.id %}"><button type="button">Удалить</button></a><br>
 			{% endfor %}
-		<a href="{% url 'diet-create' %}"><button type="button">Добавить</button></a>
-		<a href="{% url 'diet-page' %}"><button type="button">День назад</button></a>
-		<a href="{% url 'diet-page' %}"><button type="button">Сегодня</button></a>
 		{% endfor %}
+	<h4>Итого:</h4>
+	<p>Белки: {{ proteins }}</p>
+	<p>Жиры: {{ fats }}</p>
+	<p>Углеводы: {{ carbs }}</p>
+	<p>Калории: {{ calories }}</p>
 	{% else %}
-		Вы еще не ели:(<br>
-		<a href="#"><button type="button">Добавить</button></a>
+		<h3>Тут ничего нет:(</h3>
+	{% endif %}
+	{% if request.GET.date == "yesterday" %}
+		<a href="{% url 'diet-page' %}"><button type="button">Сегодня</button></a>
+	{% else %}
+		<a href="{% url 'diet-create' %}"><button type="button">Добавить</button></a>
+		<a href="{% url 'diet-page' %}?date=yesterday"><button type="button">Вчера</button></a>
 	{% endif %}
 {% endblock %}

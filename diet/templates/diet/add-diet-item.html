@@ -4,25 +4,75 @@
 <head>
 	<title>FitApp</title>
 	<link rel="stylesheet" href="{% static 'diet/css/add-diet-styles.css' %}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 <a href="{% url 'diet-page' %}"><button type="button">Назад</button></a>
 <form action="" method="post">
-	{% csrf_token %}
-	{% if not products %}
-		<option value="">Продуктов нет</option>
-	{% else %}
-		{% for product in products %}
-		<div class="product-card">
-			<input type="checkbox" name="product_{{ product.id }}" id="product_{{product.id}}" value="{{ product.id }}">
-			<label for="product_{{product.id}}">{{ product.name }}</label><br>
-			Б:{{ product.proteins }} Ж:{{ product.fats }} У:{{ product.carbs }}
-		</div>
-		{% endfor %}
-	{% endif %}
-	<button type="submit">Продолжить</button>
+    {% csrf_token %}
+    {% if not products %}
+        <p>Продуктов нет</p>
+    {% else %}
+        {% for product in products %}
+        <div class="product-card">
+            <input type="checkbox"
+                   name="product_{{ product.id }}"
+                   id="product_{{ product.id }}"
+                   value="{{ product.id }}"
+                   class="product-checkbox">
+            <label for="product_{{ product.id }}">{{ product.name }}</label>
+
+            {% if product.confirmed %}
+                <i class="fa-solid fa-circle-check" style="color: rgb(116, 192, 252);" title="Продукт подтвержден"></i>
+            {% endif %}
+
+            <div class="weight-field" id="weight-field-{{ product.id }}" style="display: none;">
+                <input type="number"
+                       name="weight_{{ product.id }}"
+                       placeholder="Вес в гр."
+                       step="1"
+                       min="1"
+                       disabled>
+            </div>
+
+            <br>
+            Б:{{ product.proteins }} Ж:{{ product.fats }} У:{{ product.carbs }}
+        </div>
+        {% endfor %}
+    {% endif %}
+    <button type="submit">Продолжить</button>
 </form>
-	Не нашли желаемого продукта?
-	<a href="#"><button type="button">Добавить</button></a>
+	Не нашли продукта?
+	<a href="{% url 'product-create' %}"><button type="button">Добавить</button></a>
 </body>
 </html>
+
+<script>
+    // Получаем все чекбоксы
+    const checkboxes = document.querySelectorAll('.product-checkbox');
+
+    // Для каждого чекбокса добавляем обработчик
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            // Получаем ID продукта из атрибута name
+            const productId = this.name.split('_')[1];
+            // Находим блок с весом
+            const weightField = document.getElementById(`weight-field-${productId}`);
+            const weightInput = weightField.querySelector('input');
+
+            if (this.checked) {
+                // Показываем поле веса
+                weightField.style.display = 'block';
+                // Активируем поле
+                weightInput.disabled = false;
+            } else {
+                // Скрываем поле веса
+                weightField.style.display = 'none';
+                // Отключаем поле
+                weightInput.disabled = true;
+                // Очищаем значение
+                weightInput.value = '';
+            }
+        });
+    });
+</script>

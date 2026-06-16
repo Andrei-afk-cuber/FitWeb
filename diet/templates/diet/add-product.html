@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Новый продукт | FitApp</title>
+</head>
+<body>
+<a href="{% url 'diet-create' %}"><button type="button">Назад</button></a>
+<form action="" method="post">
+	{% csrf_token %}
+    {{ form }}
+    <button type="submit">Создать продукт</button>
+</form>
+</body>
+</html>
